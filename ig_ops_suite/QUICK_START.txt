@@ -1,0 +1,65 @@
+KESTREL INSTAGRAM SUITE — QUICK START GUIDE
+=============================================
+
+IMPORTANT WINDOWS TIP:
+- After downloading `Kestrel Ops_Instagram_Suite.zip`, extract it directly to
+  `C:\Kestrel Ops_Instagram_Suite` (or Desktop) — avoid extracting inside OneDrive,
+  as OneDrive sync can slow down or lock `.venv` and browser binaries.
+- If Windows SmartScreen says "Windows protected your PC", click:
+  "More info" -> "Run anyway".
+
+1. EASIEST START (1-CLICK LAUNCHER)
+-----------------------------------
+- Windows: Double-click `1_CLICK_START_WINDOWS.bat` (or `start-instagram.bat`)
+           -> Automatically detects/installs Python 3.11 if missing, creates `.venv`,
+              installs Playwright Chromium, starts the background server, and opens
+              http://127.0.0.1:5050 in your browser!
+           (Wait 1-3 minutes on first run while packages & Chromium download.)
+- macOS:   Open Terminal in this folder and run:  ./install-instagram && ./start-instagram
+- Linux:   Open Terminal in this folder and run:  ./install-instagram && ./start-instagram
+
+2. MAIN WEB DASHBOARD — TWO SIGNUP PAGE OPENERS (http://127.0.0.1:5050)
+---------------------------------------------------------------------------
+- The dashboard presents two manual signup page openers routed via DataImpulse:
+  1. "Open TikTok Signup Page"    -> Launches https://www.tiktok.com/signup
+     with passive ManualDiagnosticObserver monitoring enabled.
+  2. "Open Instagram Signup Page" -> Launches https://www.instagram.com/accounts/emailsignup/
+     in a clean isolated visible browser for manual interaction.
+- Both openers allow full manual interaction and never auto-fill or submit forms.
+- CLI: ./instagram open-browser --platform tiktok_signup --browser chrome
+
+3. CREATE AN INSTAGRAM ACCOUNT (2 WAYS)
+---------------------------------------
+A) From the Web Dashboard (http://127.0.0.1:5050):
+   1. Under "Account Creation & Onboarding Engine", fill:
+      - Target Email (e.g. from team_credentials.csv)
+      - Email Password (IMAP password for witcher.mxrouting.net)
+      - Desired Username (keep "Auto-resolve if username taken" checked)
+      - Instagram Password & Full Name
+   2. Click "Start Account Creation".
+   3. Watch the Chrome window: if Instagram asks for a human checkpoint
+      (CAPTCHA / verification), complete it manually in that Chrome window and
+      automation will automatically resume.
+
+B) From Terminal / Command Prompt:
+   - Windows:
+     instagram.bat create-account --email "USER@meenasbeautysalon.com" --email-password "EMAIL_PASS" --username "meena_user_01" --password "IG_PASS"
+   - macOS / Linux (wrap passwords containing $ in single quotes!):
+     ./instagram create-account --email "USER@meenasbeautysalon.com" --email-password 'EMAIL_PASS' --username "meena_user_01" --password 'IG_PASS'
+
+3. PROXY & QUOTA TOP-UP ALERTS
+------------------------------
+- Strict Proxy Mode (`INSTAGRAM_PROXY_REQUIRED=true` in `.env`) ensures Chrome
+  NEVER connects without the DataImpulse residential proxy.
+- If DataImpulse traffic runs out (407 TRAFFIC_EXHAUSTED), you will receive:
+  1) An instant OS desktop notification (Windows/Mac/Linux)
+  2) A pulsing red "Top Up Proxy Quota" banner at http://127.0.0.1:5050
+- Click "Test OS Alert" on the dashboard anytime to test desktop alerts.
+
+4. USEFUL COMMANDS
+------------------
+- Check status:   instagram.bat status    (Mac/Linux: ./instagram status)
+- Stop service:   stop-instagram.bat      (Mac/Linux: ./instagram stop)
+- Restart:        instagram.bat restart   (Mac/Linux: ./instagram restart)
+- Full health:    instagram.bat doctor    (Mac/Linux: ./instagram doctor)
+- Boot logs (if Windows fails): logs\supervisor_boot.log and logs\error.log

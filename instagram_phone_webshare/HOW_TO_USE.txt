@@ -1,0 +1,28 @@
+========================================================================
+  INSTAGRAM PHONE VERIFICATION RUNNER (DATAIMPULSE RESIDENTIAL PROXY)
+========================================================================
+
+STANDARDIZED ARCHITECTURE (`tiktok_shared`):
+1. Proxy:
+   - Uses DataImpulse as the sole residential proxy provider (`PROXY_SERVER` /
+     `PROXY_USER` / `PROXY_PASS` in `.env`) with sticky sessions (`;sessid.`).
+   - Runs DNS pre-flight, auth, SSL, latency, and ASN diagnostics cleanly.
+2. Browser:
+   - Supports Official Google Chrome and Playwright Chromium via standard
+     documented Playwright options only (no stealth/WebDriver spoofing).
+3. OTP Manual Step:
+   - Pauses cleanly on the SMS confirmation screen for manual OTP verification.
+4. Sanitized Telemetry:
+   - Saves masked session metadata in `data/instagram_phone_accounts.json` and
+     `data/accounts.txt` (never logs plaintext passwords or raw phone numbers).
+
+------------------------------------------------------------------------
+HOW TO RUN:
+
+On macOS:
+  Double-click "START_HERE_MAC.command"
+  (or in Terminal run: bash run_mac_linux.sh)
+
+On Windows:
+  Double-click "START_HERE_WINDOWS.bat"
+========================================================================

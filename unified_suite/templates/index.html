@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Kestrel Ops Unified Suite — YouTube • Instagram • TikTok</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark">KESTREL</div>
+      <div>
+        <h1>Unified Operations Control Plane</h1>
+        <p class="subtitle">YouTube Automation • Instagram Suite • TikTok Diagnostics &amp; DataImpulse Gateway</p>
+      </div>
+    </div>
+    <div class="topbar-pills">
+      <span class="pill" id="pill-service"><span class="dot ok"></span><span id="txt-service">Online</span></span>
+      <span class="pill" id="pill-proxy"><span class="dot" id="dot-proxy"></span><span id="txt-proxy">Proxy: Checking...</span></span>
+      <span class="pill" id="pill-browser"><span class="dot" id="dot-browser"></span><span id="txt-browser">Browser: Idle</span></span>
+      <button type="button" class="btn btn-sm" id="btn-refresh-all">Refresh All</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tabs-bar" role="tablist" aria-label="Unified platform sections">
+      <button type="button" role="tab" id="tab-overview" aria-selected="true" class="tab-btn">Overview &amp; Registry</button>
+      <button type="button" role="tab" id="tab-youtube" aria-selected="false" tabindex="-1" class="tab-btn">YouTube Suite</button>
+      <button type="button" role="tab" id="tab-instagram" aria-selected="false" tabindex="-1" class="tab-btn">Instagram Suite</button>
+      <button type="button" role="tab" id="tab-tiktok" aria-selected="false" tabindex="-1" class="tab-btn">TikTok Diagnostics</button>
+    </nav>
+
+    <!-- PANEL 1: OVERVIEW -->
+    <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+      <div class="panel-body">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>YouTube View Engine</h2>
+              <span class="badge" id="ov-yt-badge">Idle</span>
+            </div>
+            <div class="kv"><span>Standalone Daemon (:5055)</span><strong id="ov-yt-daemon">-</strong></div>
+            <div class="kv"><span>Recorded Sessions</span><strong id="ov-yt-total">0</strong></div>
+            <div class="kv"><span>Success Rate</span><strong id="ov-yt-rate">0%</strong></div>
+            <div class="kv"><span>144p Bandwidth Saved</span><strong id="ov-yt-bw">0 MB</strong></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Instagram &amp; Safety Gate</h2>
+              <span class="badge" id="ov-ig-badge">-</span>
+            </div>
+            <div class="kv"><span>Safety Score</span><strong id="ov-ig-score">-</strong></div>
+            <div class="kv"><span>DataImpulse Egress IP</span><strong id="ov-ig-ip">-</strong></div>
+            <div class="kv"><span>Proxy Latency</span><strong id="ov-ig-lat">-</strong></div>
+            <div class="kv"><span>Circuit Breaker State</span><strong id="ov-ig-cb">-</strong></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>TikTok Shared Core</h2>
+              <span class="badge" id="ov-tt-badge">v2.0</span>
+            </div>
+            <div class="kv"><span>Browser Engine Config</span><strong id="ov-tt-engine">-</strong></div>
+            <div class="kv"><span>Region / Sticky TTL</span><strong id="ov-tt-region">-</strong></div>
+            <div class="kv"><span>Diagnostic /passport/ Events</span><strong id="ov-tt-events">0</strong></div>
+            <div class="kv"><span>Tracked Masked Accounts</span><strong id="ov-tt-records">0</strong></div>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <article class="card">
+            <h3>Quick Browser &amp; Proxy Actions</h3>
+            <p class="muted">Launch an isolated headed browser profile through DataImpulse or test residential proxy connectivity across all suites.</p>
+            <div class="form-row">
+              <label for="quick-browser-select">Browser Engine</label>
+              <select id="quick-browser-select">
+                <option value="chromium">Playwright Chromium (Bundled)</option>
+                <option value="chrome">Official Google Chrome</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ig" id="btn-launch-ig">Open Instagram Signup</button>
+              <button type="button" class="btn btn-tt" id="btn-launch-tt">Open TikTok Signup</button>
+              <button type="button" class="btn" id="btn-launch-ip">Verify Proxy IP</button>
+              <button type="button" class="btn btn-danger" id="btn-close-browser">Close Browser</button>
+            </div>
+            <div class="divider"></div>
+            <div class="form-inline">
+              <input type="text" id="proxy-probe-input" placeholder="Optional DataImpulse URL override (gw.dataimpulse.com:823)">
+              <button type="button" class="btn btn-primary" id="btn-probe-proxy">Probe DataImpulse</button>
+            </div>
+            <div id="quick-action-feedback" class="feedback">Ready.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Live Cross-Platform Event Feed (SSE)</h3>
+              <button type="button" class="btn btn-sm" id="btn-clear-events">Clear</button>
+            </div>
+            <div class="log-box" id="sse-feed" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h3 id="unified-accounts-caption">Unified Sanitized Execution &amp; Account Registry</h3>
+            <div class="btn-row">
+              <select id="registry-filter" aria-label="Filter registry by platform">
+                <option value="all">All Platforms</option>
+                <option value="youtube">YouTube</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="btn-reload-accounts">Reload</button>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="unified-accounts-caption" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Timestamp</th>
+                  <th>Mode</th>
+                  <th>Identifier</th>
+                  <th>Contact / Target (Masked)</th>
+                  <th>Status</th>
+                  <th>Outcome</th>
+                  <th>Browser / Proxy</th>
+                </tr>
+              </thead>
+              <tbody id="registry-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: YOUTUBE -->
+    <section role="tabpanel" id="panel-youtube" aria-labelledby="tab-youtube" hidden>
+      <div class="panel-body">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <h2>YouTube View Campaign Controller</h2>
+              <span class="badge" id="yt-daemon-pill">Checking daemon...</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-row span-2">
+                <label for="yt-url">Target YouTube URL</label>
+                <input type="url" id="yt-url" value="https://youtu.be/DwRt5d-3AWc">
+              </div>
+              <div class="form-row">
+                <label for="yt-views">Target Views</label>
+                <input type="number" id="yt-views" value="10" min="1" max="10000">
+              </div>
+              <div class="form-row">
+                <label for="yt-concurrency">Concurrency (1–20)</label>
+                <input type="number" id="yt-concurrency" value="2" min="1" max="20">
+              </div>
+              <div class="form-row">
+                <label for="yt-min-watch">Min Watch (s)</label>
+                <input type="number" id="yt-min-watch" value="60" min="30">
+              </div>
+              <div class="form-row">
+                <label for="yt-max-watch">Max Watch (s)</label>
+                <input type="number" id="yt-max-watch" value="65" min="30">
+              </div>
+              <div class="form-row">
+                <label for="yt-rate">Playback Speed</label>
+                <select id="yt-rate">
+                  <option value="1.0">1.0x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2.0" selected>2.0x</option>
+                </select>
+              </div>
+              <div class="form-row checks-row">
+                <label><input type="checkbox" id="yt-144p" checked> Force 144p (88% bandwidth save)</label>
+                <label><input type="checkbox" id="yt-headless"> Headless mode</label>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-yt-start">Start YouTube Campaign</button>
+              <button type="button" class="btn btn-danger" id="btn-yt-stop">Stop Campaign</button>
+            </div>
+            <div id="yt-feedback" class="feedback">Ready to orchestrate workers.</div>
+          </article>
+
+          <article class="card">
+            <h3>Active &amp; Historical Telemetry</h3>
+            <div class="kv"><span>Campaign State</span><strong id="yt-stat-status">-</strong></div>
+            <div class="kv"><span>Active Progress</span><strong id="yt-stat-progress">0 / 0</strong></div>
+            <div class="kv"><span>Total Logged Views</span><strong id="yt-hist-total">0</strong></div>
+            <div class="kv"><span>Historical Success Rate</span><strong id="yt-hist-rate">0%</strong></div>
+            <div class="kv"><span>Avg Watch Duration</span><strong id="yt-hist-avg">0s</strong></div>
+            <div class="kv"><span>Estimated Bandwidth Saved</span><strong id="yt-hist-bw">0 MB</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: INSTAGRAM -->
+    <section role="tabpanel" id="panel-instagram" aria-labelledby="tab-instagram" hidden>
+      <div class="panel-body">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <h2>Instagram Safety Gate &amp; Profile Control</h2>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-ig-safety">Re-Assess Safety Gate</button>
+            </div>
+            <div class="kv"><span>Safety Tier</span><strong id="ig-tier">-</strong></div>
+            <div class="kv"><span>Health Score</span><strong id="ig-score">-</strong></div>
+            <div class="kv"><span>Proxy Display</span><strong id="ig-proxy">-</strong></div>
+            <div class="kv"><span>Egress IP / Latency</span><strong id="ig-net">-</strong></div>
+            <div class="kv"><span>Browser Runtime</span><strong id="ig-runtime">-</strong></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ig" id="btn-ig-open">Open Instagram Signup</button>
+              <button type="button" class="btn btn-danger" id="btn-ig-clear">Clear Profiles &amp; Reset Telemetry</button>
+            </div>
+            <h4>Observable Safety Factors</h4>
+            <ul class="factor-list" id="ig-factors"></ul>
+          </article>
+
+          <article class="card">
+            <h3>MXroute IMAP Connection Tester</h3>
+            <p class="muted">Tests IMAP reachability before running email OTP registration workflows. Credentials are never logged or stored here.</p>
+            <div class="form-row">
+              <label for="ig-imap-server">IMAP Host</label>
+              <input type="text" id="ig-imap-server" value="tuesday.mxrouting.net">
+            </div>
+            <div class="form-row">
+              <label for="ig-imap-email">Mailbox Email</label>
+              <input type="email" id="ig-imap-email" placeholder="user@yourdomain.com">
+            </div>
+            <div class="form-row">
+              <label for="ig-imap-pass">Mailbox Password</label>
+              <input type="password" id="ig-imap-pass" placeholder="App/mailbox password">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-ig-test-imap">Test Mailbox Connection</button>
+            </div>
+            <div id="ig-feedback" class="feedback">Idle.</div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Instagram Account Creation (Email + MXroute IMAP OTP)</h2>
+              <p class="muted">Creates an Instagram account through DataImpulse sticky sessions, auto-resolves username collisions, and extracts email verification OTPs automatically.</p>
+            </div>
+            <span class="badge" id="ig-create-status">Idle</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="ig-create-email">Email Address</label>
+              <input type="email" id="ig-create-email" placeholder="user@yourdomain.com">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-email-pass">Email IMAP Password</label>
+              <input type="password" id="ig-create-email-pass" placeholder="Mailbox password for OTP extraction">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-username">Instagram Username</label>
+              <input type="text" id="ig-create-username" placeholder="kestrel_alex_1042">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-password">Instagram Password</label>
+              <input type="password" id="ig-create-password" placeholder="Strong account password">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-fullname">Full Name</label>
+              <input type="text" id="ig-create-fullname" placeholder="Alex Rivers">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-birthday">Birthday (YYYY-MM-DD)</label>
+              <input type="text" id="ig-create-birthday" value="1997-04-15">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-imap">IMAP Server</label>
+              <input type="text" id="ig-create-imap" value="tuesday.mxrouting.net">
+            </div>
+            <div class="form-row">
+              <label for="ig-create-browser">Browser Engine</label>
+              <select id="ig-create-browser">
+                <option value="chromium" selected>Playwright Chromium (Bundled)</option>
+                <option value="chrome">Google Chrome</option>
+              </select>
+            </div>
+            <div class="form-row checks-row span-2">
+              <label><input type="checkbox" id="ig-create-autoresolve" checked> Auto-resolve taken usernames</label>
+              <label><input type="checkbox" id="ig-create-slow" checked> Slow mode (human-paced steps)</label>
+              <label><input type="checkbox" id="ig-create-headless"> Headless browser</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-ig-randomize">Randomize Profile</button>
+            <button type="button" class="btn btn-ig" id="btn-ig-create">Start Account Creation</button>
+            <button type="button" class="btn btn-primary" id="btn-ig-resume">Resume After Checkpoint</button>
+          </div>
+          <div id="ig-create-feedback" class="feedback">Ready to create Instagram account.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 4: TIKTOK -->
+    <section role="tabpanel" id="panel-tiktok" aria-labelledby="tab-tiktok" hidden>
+      <div class="panel-body">
+        <div class="two-col">
+          <article class="card">
+            <div class="card-head">
+              <h2>TikTok Passive Diagnostic Launcher</h2>
+              <span class="badge" id="tt-schema-badge">Schema v2.0.0</span>
+            </div>
+            <p class="muted">Launches visible Chrome/Chromium via DataImpulse sticky session for observation-only signup diagnostics. Zero passwords, cookies, or OTPs captured.</p>
+            <div class="form-row checks-row">
+              <label><input type="checkbox" id="tt-capture-har"> Capture redacted HAR diagnostics</label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-tt" id="btn-tt-open">Open TikTok Signup</button>
+              <button type="button" class="btn btn-danger" id="btn-tt-close">Close Active Browser</button>
+            </div>
+            <div class="divider"></div>
+            <div class="kv"><span>Config Engine / Country</span><strong id="tt-cfg">-</strong></div>
+            <div class="kv"><span>Cooldown / Circuit Breaker</span><strong id="tt-cb">-</strong></div>
+            <div class="kv"><span>HAR Snapshot</span><strong id="tt-har">-</strong></div>
+            <div class="kv"><span>HTTP Distribution</span><strong id="tt-http">-</strong></div>
+          </article>
+
+          <article class="card">
+            <h3 id="tt-tax-caption">Centralized Error Taxonomy (`tiktok_shared/error_classifier.py`)</h3>
+            <div tabindex="0" role="region" aria-labelledby="tt-tax-caption" class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Severity</th>
+                    <th>Source</th>
+                    <th>Retry Policy</th>
+                    <th>Hard Stop</th>
+                  </tr>
+                </thead>
+                <tbody id="tt-taxonomy-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

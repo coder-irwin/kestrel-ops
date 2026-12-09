@@ -1,0 +1,44 @@
+# Environment & Secrets (Never commit credentials)
+.env
+**/.env
+!.env.example
+!**/.env.example
+team_credentials.csv
+*.pem
+*.key
+
+# Virtual Environments & Python Artifacts
+.venv/
+**/.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime State, Logs, HAR Captures & Generated Artifacts
+logs/
+**/logs/
+runtime/
+**/runtime/
+data/*.json
+**/data/*.json
+data/*.txt
+**/data/*.txt
+!yt_watch_engine/results/.gitkeep
+yt_watch_engine/results/*
+unified_suite/demo/_tmp*/
+*.log
+*.jsonl
+*.har
+*.zip
+*.xlsx
+*.tmp
+
+# Local Debug Screenshots & OS Files
+*.png
+!showcase/**/*.png
+!docs/**/*.png
+.DS_Store
+Thumbs.db

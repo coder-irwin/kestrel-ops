@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -x "$SCRIPT_DIR/.venv/bin/python" ]; then
+    PYTHON_EXEC="$SCRIPT_DIR/.venv/bin/python"
+else
+    PYTHON_EXEC="$(command -v python3 || command -v python)"
+fi
+exec "$PYTHON_EXEC" "$SCRIPT_DIR/cli.py" "$@"

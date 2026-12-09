@@ -1,0 +1,32 @@
+========================================================================
+  TIKTOK VERIFICATION RUNNER (DATAIMPULSE RESIDENTIAL PROXY)
+========================================================================
+
+STANDARDIZED ARCHITECTURE (`tiktok_shared`):
+1. Proxy:
+   - Uses DataImpulse as the sole residential proxy provider (`PROXY_SERVER` /
+     `PROXY_USER` / `PROXY_PASS` in `.env`) with sticky sessions (`;sessid.`).
+   - Runs DNS pre-flight, auth, SSL, latency, and ASN diagnostics cleanly.
+2. Browser:
+   - Supports Official Google Chrome and Playwright Chromium (`--browser chrome|chromium`).
+   - Uses standard documented Playwright options only (no stealth/fingerprint spoofing).
+3. Verification Modes:
+   - Supports both Phone (`--mode phone`) and Email (`--mode email`) verification
+     under a unified state machine (`IDLE -> VALIDATING -> SUBMISSION_RECORDED ->
+     SUCCESS / REJECTED / RESTRICTED`).
+   - Halts immediately with manual handoff on attempt-limit / HTTP 429 / 403 responses.
+4. Sanitized Telemetry:
+   - Saves masked session metadata in `data/tiktok_phone_accounts.json` and
+     redacted logs in `logs/` (never logs passwords, OTPs, cookies, or tokens).
+
+------------------------------------------------------------------------
+HOW TO RUN:
+
+On macOS:
+  Double-click "START_HERE_MAC.command"
+  (or for Phase 4 Observation-Only Manual Diagnostic Mode + Live Dashboard:
+   bash run_mac_linux.sh --manual-diagnostic --browser chrome)
+
+On Windows:
+  Double-click "START_HERE_WINDOWS.bat"
+========================================================================

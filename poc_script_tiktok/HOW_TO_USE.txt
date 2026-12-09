@@ -1,0 +1,34 @@
+========================================================================
+  TIKTOK MANUAL CONTROLLER & DIAGNOSTIC DASHBOARD (DATAIMPULSE ONLY)
+========================================================================
+
+WHAT THIS TOOL DOES:
+--------------------
+- Routes browser traffic exclusively through DataImpulse US sticky
+  residential proxies (`PROXY_SERVER` / `PROXY_USER` / `PROXY_PASS` in `.env`).
+  DataImpulse is the sole supported proxy provider.
+- Launches Official Google Chrome or Playwright Chromium using supported
+  Playwright context APIs only (no fingerprint or WebDriver spoofing).
+- Opens TikTok's signup page for full human-operated testing while running
+  the passive Phase 4 diagnostic observer (`/api/diagnostics`) and `/api/metrics`.
+- Saves sanitized session metadata to `data/tiktok_accounts_record.json`
+  (never stores plaintext passwords, OTPs, cookies, or auth tokens).
+
+------------------------------------------------------------------------
+HOW TO START (CHOOSE YOUR SYSTEM):
+------------------------------------------------------------------------
+
+FOR MAC USERS:
+--------------
+1. Double-click `START_HERE_MAC.command` (or run `./run_mac_linux.sh`).
+2. Your web browser opens the Companion Dashboard (`http://127.0.0.1:4950`)
+   and lets you launch Chrome/Chromium with real-time proxy & `/passport/`
+   diagnostics.
+
+FOR WINDOWS USERS:
+------------------
+1. Double-click `START_HERE_WINDOWS.bat`.
+2. It configures `.venv`, installs dependencies, and launches `app.py`.
+
+All sanitized session records are saved in:
+`data/tiktok_accounts_record.json`
